@@ -1,494 +1,230 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <title>&lt;Interactive Stuff&gt;by SaiMulpuru</title>
-    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="stylesheet" href="demo-styles.css">
-    <script src="https://unpkg.com/focus-visible@5.0.2/dist/focus-visible.js" defer></script>
-    <style>
-      
-  #credit{
-	background-color: #888888;
-	position: absolute;
-	transform: translate(10px, 10px);
-	bottom: 16px;
-	left: 16px;
-	max-width: unset;
-	transform: unset;
-  }
-  /* This keeps child nodes hidden while the element loads */
-  :not(:defined) > * {
-    display: none;
-  }
-/* Sai-above-changes */
-      
-  model-viewer {
-    background-color: #eee;
-    overflow-x: hidden;
-    --poster-color: #eee;
-  }
-
-  #ar-button {
-    background-image: url(../../assets/ic_view_in_ar_new_googblue_48dp.png);
-    background-repeat: no-repeat;
-    background-size: 20px 20px;
-    background-position: 12px 50%;
-    background-color: #fff;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    bottom: 132px;
-    padding: 0px 16px 0px 40px;
-    font-family: Roboto Regular, Helvetica Neue, sans-serif;
-    font-size: 14px;
-    color:#4285f4;
-    height: 36px;
-    line-height: 36px;
-    border-radius: 18px;
-    border: 1px solid #DADCE0;
-  }
-
-  #ar-button:active {
-    background-color: #E8EAED;
-  }
-
-  #ar-button:focus {
-    outline: none;
-  }
-
-  #ar-button:focus-visible {
-    outline: 1px solid #4285f4;
-  }
-
-  @keyframes circle {
-    from { transform: translateX(-50%) rotate(0deg) translateX(50px) rotate(0deg); }
-    to   { transform: translateX(-50%) rotate(360deg) translateX(50px) rotate(-360deg); }
-  }
-
-  @keyframes elongate {
-    from { transform: translateX(100px); }
-    to   { transform: translateX(-100px); }
-  }
-
-  model-viewer > #ar-prompt {
-    position: absolute;
-    left: 50%;
-    bottom: 175px;
-    animation: elongate 2s infinite ease-in-out alternate;
-    display: none;
-  }
-
-  model-viewer[ar-status="session-started"] > #ar-prompt {
-    display: block;
-  }
-
-  model-viewer > #ar-prompt > img {
-    animation: circle 4s linear infinite;
-  }
-
-  .slider {
-    width: 100%;
-    text-align: center;
-    overflow: hidden;
-    position: absolute;
-    left: 05%;
-    bottom: 16px;
-  }
-
-  .slides {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .slide {
-    scroll-snap-align: start;
-    flex-shrink: 0;
-    width: 100px;
-    height: 100px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-color: #fff;
-    margin-right: 10px;
-    border-radius: 10px;
-    border: none;
-    display: flex;
-  }
-
-  .slide.selected {
-    border: 2px solid #4285f4;
-  }
-
-  .slide:focus {
-    outline: none;
-  }
-
-  .slide:focus-visible {
-    outline: 1px solid #4285f4;
-  }
-	    
-.instagram{ padding:15px;text-align:center;
-background: #f09433; 
-background: -moz-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); 
-background: -webkit-linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); 
-background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); 
-filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f09433', endColorstr='#bc1888',GradientType=1 );
-color:#fff;
-font-size:18px;
-width:30%;
-cursor:pointer;
-overflow:hidden;
-border-radius:3px;
-margin:auto;
-text-transform:uppercase;
-position:relative;
- }
-	    
-.instagram:before{
-  content:'';
-  position:absolute;
-  height:100%;
-  width:0%;
-  background:rgba(0,0,0,.1);
-  left:0;
-  top:0;
-  transfrom:rotate(45deg);
-  transition:.6s width;
-}
-	    
-.instagram:hover:before{
-  top:0;
-  left:0;
-  width:100%;
-  background:rgba(0,0,0,.1);
-}
-	    
-.instagram:active:before{
-  background:rgba(255,255,255,.1);
-  transition:400ms background;
-}
-
-a { color: inherit; } 
-
-.daudio {
-  position: relative;
-  left: 30px;
-}
-
-.daudio audio {
-  padding: 10px;
-  padding-bottom: 10px;
-}
-
-</style>
-  </head> 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050510" />
+  <meta name="description" content="Sai Krishna Mulpuru's interactive portfolio: a journey through time, space and modes of interaction." />
+  <title>Sai's Time &amp; Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500&amp;family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
 <body>
-	
-  <div id="card"> 
-    
-    </section>
-	  <section class="attribution" id="artifacts">
-      <span>
-	      <h3 style="color:red;" >Try this website on your smartphone browser for immersive experiences. <br>Click on cube icon in right bottom of 3D models to view them in Augmented Reality. <br>You can zoom, scale and rotate these, walk around them, and even record photos and videos! </h3>
-	      <h3 style="color:green;"> Keep scrolling to find Architecture, Wildlife, Weapons, 360 degree videos and immersive soundscapes"</h3>
-        <h2>'AR'TEFACTS</h2>
-       
-      </span>
-     
-   	 </section>
-    <!-- All you need to put beautiful, interactive 3D content on your site: -->
-    <model-viewer src="../../assets/Chair.glb" poster="../../assets/Chair.png" 
-                  shadow-intensity="1" ar ar-scale="fixed" 
-                  camera-controls ar
-                  ar-modes="scene-viewer webxr quick-look"
-                  alt="A 3D model carousel"
-                  autoplay>
-  
-  <button slot="ar-button" id="ar-button">
-    View in your space
-  </button>
+  <a class="skip-link" href="#timeline">Skip to portfolio</a>
+  <div class="vignette" aria-hidden="true"></div>
 
-  <div id="ar-prompt">
-    <img src="../../assets/hand.png">
-  </div>
-
-  <div class="slider">
-    <div class="slides">
-      <button class="slide selected" onclick="switchSrc(this, 'Chair')" style="background-image: url('../../assets/Chair.png');">
-
-      </button><button class="slide" onclick="switchSrc(this, 'Mixer')" style="background-image: url('../../assets/Mixer.png');">
-
-      </button><button class="slide" onclick="switchSrc(this, 'GeoPlanter')" style="background-image: url('../../assets/GeoPlanter.png');">
-      
-      </button><button class="slide" onclick="switchSrc(this, 'ToyTrain')" style="background-image: url('../../assets/ToyTrain.png');">
-      
-      </button><button class="slide" onclick="switchSrc(this, 'Canoe')" style="background-image: url('../../assets/Canoe.png');">    
+  <header class="site-controls" aria-label="Site controls">
+    <button class="control-button home-control" id="globalHomeButton" type="button" aria-label="Fly back to the homepage">
+      <span aria-hidden="true">←</span> Home
     </button>
+    <div class="right-controls">
+      <button class="control-button narration-control" id="narrationButton" type="button" aria-pressed="false">
+        <span class="sound-icon" aria-hidden="true">◖</span>
+        <span id="narrationLabel">Narration off</span>
+      </button>
+      <button class="control-button contact-control" id="globalContactButton" type="button" aria-label="Fly directly to the contact page">
+        Contact <span aria-hidden="true">↓</span>
+      </button>
     </div>
+  </header>
+
+  <aside class="hud" aria-hidden="true">
+    <div class="chapter" id="chapter">
+      <p class="chapter-index" id="chapterIndex">00 / Entrance</p>
+      <h2 id="chapterTitle">Begin the journey</h2>
+      <p id="chapterText">Scroll or swipe to fly through Sai's work.</p>
+    </div>
+  </aside>
+
+  <main id="timeline" tabindex="-1">
+    <section
+      class="stop home-stop"
+      id="home"
+      data-title="Begin the journey"
+      data-label="00 / Entrance"
+      data-text="Choose how you want to travel."
+      data-era="future"
+    >
+      <div class="hero-card">
+        <p class="eyebrow">An interactive portfolio</p>
+        <h1><span>Sai’s</span> Time &amp; Space</h1>
+        <p class="entrance-prompt">Choose a way through the portal.</p>
+        <div class="mode-picker" role="group" aria-label="Choose an interaction mode">
+          <button class="mode-option is-selected" type="button" data-mode="scroll" aria-pressed="true">
+            <span class="mode-symbol" aria-hidden="true">↕</span>
+            <span><span class="mode-name">Scroll</span><span class="mode-state">Selected · Enter</span></span>
+          </button>
+          <button class="mode-option" type="button" data-mode="camera" aria-pressed="false">
+            <span class="mode-symbol" aria-hidden="true">◇</span>
+            <span><span class="mode-name">Camera</span><span class="mode-state">Available · Try</span></span>
+          </button>
+          <button class="mode-option" type="button" data-mode="voice" aria-pressed="false">
+            <span class="mode-symbol" aria-hidden="true">◉</span>
+            <span><span class="mode-name">Voice</span><span class="mode-state">Available · Try</span></span>
+          </button>
+          <button class="mode-option" type="button" data-mode="lab" aria-pressed="false">
+            <span class="mode-symbol" aria-hidden="true">⌁</span>
+            <span><span class="mode-name">Interaction lab</span><span class="mode-state">EEG / IMU · Soon</span></span>
+          </button>
+        </div>
+        <p class="mode-status" id="modeStatus" aria-live="polite">Scroll, swipe, or select Scroll to enter.</p>
+        <div class="scroll-cue" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <div id="projectStops"></div>
+
+    <section
+      class="stop contact-stop"
+      id="contact"
+      data-title="Contact Sai"
+      data-label="07 / End of the path"
+      data-text="The journey ends here—for now."
+      data-era="archive"
+    >
+      <div class="contact-card">
+        <div class="contact-heading">
+          <p class="eyebrow">End of the path</p>
+          <h2>Let's connect.</h2>
+          <p>Interested in interactive environments, extended reality, sensory interfaces or creative technology? Get in touch or explore the archive.</p>
+        </div>
+
+        <section class="data-panel" aria-labelledby="data-title">
+          <div class="data-title-row">
+            <div>
+              <p class="eyebrow">This journey's data</p>
+              <h3 id="data-title">What this visit reveals</h3>
+            </div>
+            <span class="privacy-chip">No IP location stored</span>
+          </div>
+          <div class="data-grid">
+            <div class="data-stat"><strong id="visitorValue">Local preview</strong><span>Visitor counter</span></div>
+            <div class="data-stat"><strong id="distanceValue">0.00 m</strong><span>Approx. scroll travelled</span></div>
+            <div class="data-stat"><strong id="projectsValue">0 / 6</strong><span>Project stops reached</span></div>
+          </div>
+          <p class="data-note">This Phase 1 preview measures the journey only in your browser. A privacy-safe aggregate counter can be connected later without collecting IP locations.</p>
+        </section>
+
+        <div class="contact-layout">
+          <address class="contact-details">
+            <a href="mailto:saimulpuru@gmail.com">saimulpuru@gmail.com</a>
+            <a href="tel:+917338021679">+91 73380 21679</a>
+            <span>Dunga, Dehradun, Uttarakhand 248007</span>
+          </address>
+          <nav class="contact-actions" aria-label="Contact and archive links">
+            <a class="action-link primary" href="assets/docs/Sai_Krishna_Mulpuru_CV_2026.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+            <a class="action-link" href="https://www.linkedin.com/in/saimulpuru/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="action-link" href="https://saimulpuru.portfoliobox.net/artworks" target="_blank" rel="noreferrer">Older work archive <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+        <button class="fly-home-button" id="contactHomeButton" type="button">Fly back home</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="camera-dialog-backdrop" id="cameraDialog" hidden>
+    <section class="camera-dialog" role="dialog" aria-modal="true" aria-labelledby="cameraDialogTitle" aria-describedby="cameraDialogDescription">
+      <button class="camera-dialog-close" id="cameraDialogClose" type="button" aria-label="Close camera gesture setup">×</button>
+      <p class="eyebrow">Camera interaction</p>
+      <h2 id="cameraDialogTitle">Navigate with your face.</h2>
+      <p id="cameraDialogDescription" class="camera-dialog-intro">Your device was detected as <strong id="cameraDeviceType">a browser</strong>. Position your face clearly in the front camera, then use these gestures:</p>
+      <ul class="gesture-guide" aria-label="Camera gesture controls">
+        <li><span class="gesture-symbol" aria-hidden="true">◉</span><span><strong>Blink both eyes once</strong><small>Next project</small></span></li>
+        <li><span class="gesture-symbol" aria-hidden="true">⌃</span><span><strong>Raise your eyebrows</strong><small>Previous project</small></span></li>
+        <li><span class="gesture-symbol" aria-hidden="true">⌣</span><span><strong>Smile briefly</strong><small>Return home</small></span></li>
+      </ul>
+      <div class="camera-privacy-note">
+        <strong>Your camera stays under your control.</strong>
+        <span>The portfolio does not record or upload camera frames. Facial gestures are interpreted on your device. Manual scrolling remains available.</span>
+      </div>
+      <p class="camera-setup-status" id="cameraSetupStatus" role="status" aria-live="polite"></p>
+      <div class="camera-dialog-actions">
+        <button class="camera-enable-button" id="cameraEnableButton" type="button">Enable front camera</button>
+        <button class="camera-cancel-button" id="cameraCancelButton" type="button">Not now</button>
+      </div>
+    </section>
   </div>
-</model-viewer>
-  <section class="attribution" id="architecture">
-      <span>
-        <h1>'AR'CHITECTURE</h1>
-       
-      </span>
-     
-   	 </section>
-    <model-viewer src="https://cdn.glitch.com/2cde8438-4bfd-464e-b2a0-3ed1f9959ff7%2FCottage%20(3).glb?v=1618234840727"
-                  ios-src="https://cdn.glitch.com/0a31a753-e9e9-4e26-90ee-11ba65cb27bc%2FCottage%20(1).usdz?v=1622714301224"
-                  alt="A 3D model of an cottage"
-                  shadow-intensity="1"
-                  camera-controls ar
-                  ar-modes="scene-viewer webxr quick-look"
-                  autoplay
-		  camera-orbit="-215.8deg 84.96deg 6.181m" min-camera-orbit="auto auto auto" max-camera-orbit="auto auto 6.181m">
-    </model-viewer>
-	<section class="attribution" id="florafauna">
-      <span>
-        <h1>FLORA-FAUNA</h1>
-       
-      </span>
-     
-   	 </section>
-    <model-viewer src="https://cdn.glitch.com/2cde8438-4bfd-464e-b2a0-3ed1f9959ff7%2Ftree.glb?v=1620723279121"
-                  ios-src="https://cdn.glitch.com/0a31a753-e9e9-4e26-90ee-11ba65cb27bc%2Ftree.usdz?v=1622716055920"
-                  alt="A 3D model of an tree"
-                  shadow-intensity="1"
-                  camera-controls ar
-                  ar-modes="scene-viewer webxr quick-look"
-                  >
-    </model-viewer>
-	 <model-viewer src="https://cdn.glitch.com/0a31a753-e9e9-4e26-90ee-11ba65cb27bc%2FTreewithFallingLeaves.glb?v=1622716113414"
-                  ios-src="https://cdn.glitch.com/0a31a753-e9e9-4e26-90ee-11ba65cb27bc%2FTreewithFallingLeaves.usdz?v=1622716552404"
-                  alt="A 3D model of an tree"
-                  shadow-intensity="1"
-                  camera-controls ar
-                  ar-modes="scene-viewer webxr quick-look"
-                  >
-    </model-viewer>
-	   <section class="attribution" id="wildlife">
-      <span>
-        <h1>WILDLIFE</h1>
-       
-      </span>
-     
-   	 </section>
-   <model-viewer  src="https://cdn.glitch.com/2cde8438-4bfd-464e-b2a0-3ed1f9959ff7%2Fblfy.glb?v=1618599176703" 
-		 ios-src="https://cdn.glitch.com/0a31a753-e9e9-4e26-90ee-11ba65cb27bc%2Fbfly.usdz?v=1622714747615"
-                 alt="A 3D model butterfly-wildlife"
-                 camera-controls ar
-                 ar-modes="scene-viewer webxr quick-look"
-                 shadow-intensity="1" 
-                 autoplay animation-name="hover" 
-                 camera-orbit="-2.254deg 81.76deg 0.1792m" min-camera-orbit="auto auto auto" max-camera-orbit="auto auto 0.1792m">
-      
-       </model-viewer>
-<!--	
-   <model-viewer  src="https://cdn.glitch.com/0a31a753-e9e9-4e26-90ee-11ba65cb27bc%2FFoxy.glb?v=1622644340546" 
-		 ios-src="https://cdn.glitch.com/0a31a753-e9e9-4e26-90ee-11ba65cb27bc%2FFoxy.usdz?v=1622716045510"
-                 alt="A 3D model of a fox"
-                 camera-controls ar
-                 ar-modes="scene-viewer webxr quick-look"
-                 shadow-intensity="1" 
-                 camera-orbit="-204.7deg 86.07deg 12.78m" min-camera-orbit="auto auto auto" max-camera-orbit="auto auto 12.78m" 
-                 >
-      
-       </model-viewer>
-	-->
-   <model-viewer  src="https://cdn.glitch.com/0a31a753-e9e9-4e26-90ee-11ba65cb27bc%2Felephant.glb?v=1622644364850" 
-		 ios-src="https://cdn.glitch.com/0a31a753-e9e9-4e26-90ee-11ba65cb27bc%2Felephant.usdz?v=1622716054027"
-                 alt="A 3D model of an elephant"
-                 camera-controls ar
-                 ar-modes="scene-viewer webxr quick-look"
-                 shadow-intensity="1" 
-                  
-                 >
-      
-       </model-viewer>
-     <section class="attribution" id="weapons">
-      <span>
-        <h1>ANCIENT WEAPONS</h1>
-       
-      </span>
-     
-   	 </section>
-   
-   
-    <model-viewer  src="https://cdn.glitch.com/2cde8438-4bfd-464e-b2a0-3ed1f9959ff7%2FAxe.glb?v=1620669451713" 
-		  ios-src="https://cdn.glitch.com/0a31a753-e9e9-4e26-90ee-11ba65cb27bc%2FAxe%20(1).usdz?v=1622717593199"
-                  alt="A 3D model of a n axe"
-                  shadow-intensity="1"
-                  camera-controls ar
-                  ar-modes="scene-viewer webxr quick-look" 
-		  camera-orbit="118.8deg 56.19deg 0.6948m" min-camera-orbit="auto auto auto" max-camera-orbit="auto auto 0.6948m"
-		  >
-		  
-    </model-viewer>
-	
-   
-   
-    <model-viewer  src="https://cdn.glitch.com/0a31a753-e9e9-4e26-90ee-11ba65cb27bc%2Fsawed-off.glb?v=1622716105347" 
-		  ios-src="https://cdn.glitch.com/0a31a753-e9e9-4e26-90ee-11ba65cb27bc%2Fsawed-off.usdz?v=1622716053603"
-                  alt="A 3D model of a shotgun"
-                  shadow-intensity="1"
-                  camera-controls ar
-                  ar-modes="scene-viewer webxr quick-look" >
-		  
-    </model-viewer>
-	
-	  <section class="attribution" id="heritage">
-      <span>
-        <h1>Bringing life into Old photographs of Kodavas</h1>
-       
-      </span>
-     
-   	 </section>
-	  <iframe width="auto" height="423" src="https://www.youtube.com/embed/xNl1WhmVsOQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-	  <!--
-    <section class="attribution">
-      <span>
-        <h1>Animated Weapons and machinery</h1>
-       
-      </span>
-     
-   	 </section>
-      <model-viewer
-        src="https://cdn.glitch.com/2cde8438-4bfd-464e-b2a0-3ed1f9959ff7%2FAnimated%20Chainsaw%20%20Low-Poly%20Version_2.8x.glb?v=1619766687064"
-        alt="Chainsaw"
-        camera-controls ar
-        ar-modes="scene-viewer webxr quick-look"
-        shadow-intensity="1"
-        autoplay animation-name="Key.001Action_Cube.002_0"
-      >
-      </model-viewer>
-     <section class="attribution">
-      <span>
-        <h1>Parts of an animal cell</h1>
-       
-      </span>
-     
-   	 </section>
-       <model-viewer
-        src="../../assets/CELULA ANIMAL.glb"
-        alt="Animal Cell"
-        camera-controls ar
-        ar-modes="scene-viewer webxr quick-look"
-        shadow-intensity="1"
-        autoplay animation-name="CUERPO"
-      >
-      </model-viewer>
-      <section class="attribution">
-      <span>
-        <h1>Place this on any wall of your home</h1>
-       
-      </span>
-     
-   	 </section>
-	  
-       <model-viewer
-        src="https://cdn.glitch.com/2cde8438-4bfd-464e-b2a0-3ed1f9959ff7%2Fboom_2_.glb?v=1619373205536"
-        camera-controls ar
-        ar-placement="wall"
-        
-        alt="A 3D model of some wall art"
-      ></model-viewer>
-	  -->
-<script type="module">
-  const modelViewer = document.querySelector("model-viewer");
 
-  window.switchSrc = (element, name) => {
-    const base = "../../assets/" + name;
-    modelViewer.src = base + '.glb';
-    modelViewer.poster = base + '.png';
-    const slides = document.querySelectorAll(".slide");
-    slides.forEach((element) => {element.classList.remove("selected");});
-    element.classList.add("selected");
-  };
+  <aside class="camera-preview" id="cameraPreview" aria-label="Front camera gesture preview" hidden>
+    <div class="camera-preview-frame">
+      <video id="gestureVideo" width="640" height="480" autoplay muted playsinline></video>
+      <span class="camera-live-chip"><i aria-hidden="true"></i> On-device camera</span>
+      <button class="camera-stop-button" id="cameraStopButton" type="button" aria-label="Stop camera gesture navigation">×</button>
+    </div>
+    <div class="gesture-feedback" aria-live="polite">
+      <span class="gesture-feedback-dot" aria-hidden="true"></span>
+      <strong id="gestureFeedback">Starting camera…</strong>
+    </div>
+  </aside>
 
-  document.querySelector(".slider").addEventListener('beforexrselect', (ev) => {
-    // Keep slider interactions from affecting the XR scene.
-    ev.preventDefault();
-  });
-</script>
- 
- <section class="attribution">
-      <span>
-        <h1>A 360 degree Photo from Coorg</h1>
-        
-      </span>
-     
+  <div class="camera-dialog-backdrop voice-dialog-backdrop" id="voiceDialog" hidden>
+    <section class="camera-dialog voice-dialog" role="dialog" aria-modal="true" aria-labelledby="voiceDialogTitle" aria-describedby="voiceDialogDescription">
+      <button class="camera-dialog-close" id="voiceDialogClose" type="button" aria-label="Close voice navigation setup">×</button>
+      <p class="eyebrow">Voice interaction</p>
+      <h2 id="voiceDialogTitle">Navigate with three words.</h2>
+      <p id="voiceDialogDescription" class="camera-dialog-intro">Your device was detected as <strong id="voiceDeviceType">a browser</strong>. Speak one command at a time, clearly and naturally:</p>
+      <ul class="gesture-guide voice-command-guide" aria-label="Voice navigation commands">
+        <li><span class="gesture-symbol" aria-hidden="true">›</span><span><strong>Say “Next”</strong><small>Next project</small></span></li>
+        <li><span class="gesture-symbol" aria-hidden="true">‹</span><span><strong>Say “Back”</strong><small>Previous project</small></span></li>
+        <li><span class="gesture-symbol" aria-hidden="true">⌂</span><span><strong>Say “Home”</strong><small>Return home</small></span></li>
+      </ul>
+      <div class="camera-privacy-note voice-privacy-note">
+        <strong>Your microphone stays under your control.</strong>
+        <span>This portfolio does not store audio recordings. The visualizer runs locally. A supported browser may download an English speech model once; otherwise it may use its online recognition service.</span>
+      </div>
+      <p class="camera-setup-status" id="voiceSetupStatus" role="status" aria-live="polite"></p>
+      <div class="camera-dialog-actions">
+        <button class="camera-enable-button voice-enable-button" id="voiceEnableButton" type="button">Enable microphone</button>
+        <button class="camera-cancel-button" id="voiceCancelButton" type="button">Not now</button>
+      </div>
     </section>
-	<iframe src="https://www.google.com/maps/embed?pb=!4v1623138925340!6m8!1m7!1sCAoSLEFGMVFpcE1hOUZwTXZqLXhCTTJHV1hZTmtKWnVwQUEyTlJka1VlbUF0WENM!2m2!1d12.4434972!2d75.7123161!3f156.3224715508348!4f-8.659233434813345!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-
- <section class="attribution" >
-      <span>
-        <h1>A Street View from Angkorwat</h1>
-        
-      </span>
-     
-    </section>
-	<iframe src="https://www.google.com/maps/embed?pb=!4v1623139534828!6m8!1m7!1s9HpEPrTH1qQAAAQJNAfCNQ!2m2!1d13.41606610464428!2d103.8670580185978!3f359.35!4f7.25!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-	<section class="attribution" id="himalayas">
-      <span>
-        <h1>First 360 Video of Himalayas - shot by Sai</h1>
-        
-      </span>
-     
-    </section>
-<iframe width="auto" height="444" src="https://www.youtube.com/embed/yONiqJRXNCk?list=PLLEl6O4qtSo5OMhLKScUtn5PfeLutQWUh" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-<section class="attribution" id="hampi">
-      <span>
-        <h1>VR video of Hampi's Historical Architecture - shot by Sai</h1>
-      </span>
-     
-    </section>
-<iframe width="auto" height="444" src="https://www.youtube.com/embed/RXJ_9-Lvyv4?list=PLLEl6O4qtSo5OMhLKScUtn5PfeLutQWUh" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-<section class="attribution" id="holi">
-      <span>
-        <h1>VR Video of Holi Festival in Vrindavan- shot by Sai</h1>    
-      </span>
-     
-    </section>	  
-<iframe width="auto" height="444" src="https://www.youtube.com/embed/6drV60HlQ-8?list=PLLEl6O4qtSo5OMhLKScUtn5PfeLutQWUh" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-<section class="attribution" id="storykids">
-      <span>
-        <h1>Animated 360 degree video - produced by Sai</h1>    
-      </span>
-    </section>
-    <iframe width="auto" height="444" src="https://www.youtube.com/embed/t1feMpbr1w8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-    <section class="daudio" id="sound"">
-      <h1>Sounds of a foggy morning in Avalahalli</h1>
-      <h3>(Use headphones for a better experience)</h3>
-        <audio controls>
-           <source src = "/assets/mornings.mp3" type = "audio/mpeg">
-        </audio>
   </div>
- 
-  <footer>
-  <span>
-        Augmented Reality and Virtual Reality Demos
-        <span>By <a href="https://saimulpuru.portfoliobox.net/" target="_blank">Sai Mulpuru</a></span>
-      </span>
-    
-  </footer>
-  
-  
-  <!-- 💁 Include both scripts below to support all browsers! -->
 
-  <!-- Loads <model-viewer> for modern browsers: -->
-  <script type="module"
-      src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
-  </script>
+  <aside class="camera-preview voice-preview" id="voicePreview" aria-label="Microphone input and voice command preview" hidden>
+    <div class="camera-preview-frame voice-preview-frame">
+      <canvas id="voiceVisualizer" width="640" height="480" aria-label="Live microphone audio visualizer"></canvas>
+      <span class="camera-live-chip voice-live-chip"><i aria-hidden="true"></i> Microphone live</span>
+      <button class="camera-stop-button" id="voiceStopButton" type="button" aria-label="Stop voice navigation and microphone">×</button>
+    </div>
+    <div class="gesture-feedback voice-feedback" aria-live="polite">
+      <span class="gesture-feedback-dot" aria-hidden="true"></span>
+      <span><strong id="voiceCommandFeedback">Starting microphone…</strong><small id="voiceTranscript">Waiting for speech</small></span>
+    </div>
+  </aside>
 
-  <!-- Loads <model-viewer> for old browsers like IE11: -->
-  <script nomodule
-      src="https://unpkg.com/@google/model-viewer/dist/model-viewer-legacy.js">
-  </script>
+  <template id="projectTemplate">
+    <section class="stop project-stop">
+      <article class="project-card">
+        <div class="project-media">
+          <button class="video-facade" type="button">
+            <img loading="lazy" decoding="async" />
+            <span class="media-shade" aria-hidden="true"></span>
+            <span class="play-button" aria-hidden="true">▶</span>
+            <span class="play-label">Play project video</span>
+          </button>
+        </div>
+        <div class="project-copy">
+          <p class="project-number"></p>
+          <h2></h2>
+          <p class="project-description"></p>
+          <ul class="project-tags"></ul>
+          <div class="project-actions"></div>
+        </div>
+      </article>
+    </section>
+  </template>
+
+  <noscript><div class="noscript">This 3D portfolio needs JavaScript enabled.</div></noscript>
+
+  <!-- Classic scripts intentionally support direct file:// opening as well as hosting. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+  <script defer src="scripts/projects.js"></script>
+  <script defer src="scripts/main.js"></script>
+  <script defer src="scripts/gesture-camera.js"></script>
+  <script defer src="scripts/voice-navigation.js"></script>
 </body>
 </html>
